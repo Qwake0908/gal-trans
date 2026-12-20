@@ -1,0 +1,12 @@
+// 运行原有游戏项目，补充登记主资源包里的全部目录，保留原来的同名文件优先级。
+{
+    var twRoot = System.exePath;
+    var twData = twRoot + "data_ori.xp3>";
+    var twFolders = @FOLDERS@;
+    for (var i=0; i<twFolders.count; i++) Storages.addAutoPath(twData + twFolders[i]);
+    Scripts.execStorage(twData + "main/Storages.tjs");
+    if (System.getArgument("-twilightcn") == "yes") {
+        Storages.addAutoPath(twRoot + "TwilightCN/Interface/");
+        Scripts.execStorage(twRoot + "TwilightCN/Language.tjs");
+    }
+}

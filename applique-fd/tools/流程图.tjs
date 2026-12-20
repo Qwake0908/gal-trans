@@ -1,0 +1,63 @@
+// 《黄昏的前方》简中文本附加包。根据启动参数在 KAG 初始化后载入。
+// 仅解析生成时嵌入的中文提示和简介，不执行外部 TJS 文件。
+if (System.getArgument("-twilightcn") == "yes") {
+    global.twCnWaited = 0;
+    global.twCnInstall = function() {
+        if (typeof global.kag == "undefined" ||
+            typeof global.getFlowBlockTable == "undefined" ||
+            typeof global.CustomScnSel == "undefined") {
+            global.twCnWaited++;
+            if (global.twCnWaited > 1500) {
+                global.twCnTimer.enabled = false;
+                System.inform("未检测到本作的流程图组件，剧情补丁未启用。");
+            }
+            return;
+        }
+        global.twCnTimer.enabled = false;
+        var folder = System.exePath + "TwilightCN/";
+        try {
+            if (!Storages.isExistentStorage(folder + "00_01.txt")) {
+                System.inform("没有找到 TwilightCN 中的中文剧本。");
+                return;
+            }
+            Storages.addAutoPath(folder);
+            var placed = Storages.getPlacedPath("00_01.txt").toLowerCase();
+            if (placed.indexOf("/twilightcn/00_01.txt") < 0) {
+                System.inform("游戏没有选用 TwilightCN 下的剧本，请检查游戏版本和补丁目录。");
+                return;
+            }
+        } catch (e) {
+            System.inform("剧情补丁载入失败。" + e.message);
+            return;
+        }
+        try {
+            // 修改从公开界面表复制的标题和简介，不写进度、存档和解锁标志。
+            var book = global.getFlowBlockTable();
+            // @ROWS@
+            global._flowBlockCache = book;
+            global.CustomScnSel.getCommentText = function(item) {
+                if (!item.canjump) return @LOCKED@;
+                if (!item.preview) return @UNFINISHED@;
+                if (typeof item.summary == "undefined" || item.summary.count == 0) return @EMPTY@;
+                return item.summary.join("\n");
+            };
+            global.twCnPrevItem = global.CustomScnSel.getItemInfo;
+            global.CustomScnSel.getItemInfo = function(pos, field, def) {
+                if (pos == "prologue" && field == "caption") return @PROLOGUE@;
+                return (global.twCnPrevItem incontextof this)(pos, field, def);
+            };
+            if (typeof global.ShowPopup != "undefined") {
+                global.twCnPrevPopup = global.ShowPopup;
+                global.ShowPopup = function(msg, *) {
+                    // @NOTICES@
+                    return global.twCnPrevPopup(msg, *);
+                };
+            }
+        } catch (e) {
+            System.inform("中文剧情已加载，流程图文字未能完整载入。" + e.message);
+        }
+    };
+    global.twCnTimer = new Timer(global, "twCnInstall");
+    global.twCnTimer.interval = 40;
+    global.twCnTimer.enabled = true;
+}
