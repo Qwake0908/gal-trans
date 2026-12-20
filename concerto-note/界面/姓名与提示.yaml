@@ -1,0 +1,587 @@
+- file: "姓名"
+  ja: "進矢"
+  zh: "进矢"
+
+- file: "姓名"
+  ja: "莉都"
+  zh: "莉都"
+
+- file: "姓名"
+  ja: "小夜璃"
+  zh: "小夜璃"
+
+- file: "姓名"
+  ja: "店員さん"
+  zh: "店员"
+
+- file: "姓名"
+  ja: "？"
+  zh: "？"
+
+- file: "姓名"
+  ja: "女の子"
+  zh: "女孩"
+
+- file: "姓名"
+  ja: "ジャージの子"
+  zh: "穿运动服的女孩"
+
+- file: "姓名"
+  ja: "男の子"
+  zh: "男孩"
+
+- file: "姓名"
+  ja: "星華"
+  zh: "星华"
+
+- file: "姓名"
+  ja: "女の人"
+  zh: "女子"
+
+- file: "姓名"
+  ja: "女子生徒"
+  zh: "女学生"
+
+- file: "姓名"
+  ja: "深弥"
+  zh: "深弥"
+
+- file: "姓名"
+  ja: "和奏"
+  zh: "和奏"
+
+- file: "姓名"
+  ja: "男子生徒"
+  zh: "男学生"
+
+- file: "姓名"
+  ja: "陽太"
+  zh: "阳太"
+
+- file: "姓名"
+  ja: "上杉"
+  zh: "上杉"
+
+- file: "姓名"
+  ja: "男性教諭"
+  zh: "男老师"
+
+- file: "姓名"
+  ja: "中村先生"
+  zh: "中村老师"
+
+- file: "姓名"
+  ja: "女子Ａ"
+  zh: "女生Ａ"
+
+- file: "姓名"
+  ja: "女子Ｂ"
+  zh: "女生Ｂ"
+
+- file: "姓名"
+  ja: "タマ？"
+  zh: "小玉？"
+
+- file: "姓名"
+  ja: "タマ"
+  zh: "小玉"
+
+- file: "姓名"
+  ja: "？？"
+  zh: "？？"
+
+- file: "姓名"
+  ja: "朱美"
+  zh: "朱美"
+
+- file: "姓名"
+  ja: "麻里香"
+  zh: "麻里香"
+
+- file: "姓名"
+  ja: "小太郎"
+  zh: "小太郎"
+
+- file: "姓名"
+  ja: "白雪"
+  zh: "白雪"
+
+- file: "姓名"
+  ja: "媛子"
+  zh: "媛子"
+
+- file: "姓名"
+  ja: "店員"
+  zh: "店员"
+
+- file: "姓名"
+  ja: "不良Ａ"
+  zh: "不良少年Ａ"
+
+- file: "姓名"
+  ja: "不良Ｂ"
+  zh: "不良少年Ｂ"
+
+- file: "姓名"
+  ja: "変態"
+  zh: "变态"
+
+- file: "姓名"
+  ja: "草壁"
+  zh: "草壁"
+
+- file: "姓名"
+  ja: "男Ａ"
+  zh: "男人Ａ"
+
+- file: "姓名"
+  ja: "男Ｂ"
+  zh: "男人Ｂ"
+
+- file: "姓名"
+  ja: "男の声"
+  zh: "男人的声音"
+
+- file: "姓名"
+  ja: "リーダー"
+  zh: "头目"
+
+- file: "姓名"
+  ja: "男性教師"
+  zh: "男老师"
+
+- file: "姓名"
+  ja: "３年女子"
+  zh: "三年级女生"
+
+- file: "姓名"
+  ja: "男"
+  zh: "男人"
+
+- file: "姓名"
+  ja: "少年"
+  zh: "少年"
+
+- file: "姓名"
+  ja: "クラウス"
+  zh: "克劳斯"
+
+- file: "姓名"
+  ja: "和奏・白雪"
+  zh: "和奏、白雪"
+
+- file: "姓名"
+  ja: "女生徒Ａ"
+  zh: "女生Ａ"
+
+- file: "姓名"
+  ja: "女生徒"
+  zh: "女学生"
+
+- file: "姓名"
+  ja: "進矢・陽太"
+  zh: "进矢、阳太"
+
+- file: "姓名"
+  ja: "メイド"
+  zh: "女仆"
+
+- file: "姓名"
+  ja: "おばあさん"
+  zh: "老婆婆"
+
+- file: "姓名"
+  ja: "スーツの男"
+  zh: "西装男子"
+
+- file: "姓名"
+  ja: "女性"
+  zh: "女子"
+
+- file: "姓名"
+  ja: "姫"
+  zh: "公主"
+
+- file: "姓名"
+  ja: "玉依"
+  zh: "玉依"
+
+- file: "姓名"
+  ja: "神凪"
+  zh: "神凪"
+
+- file: "姓名"
+  ja: "慶一"
+  zh: "庆一"
+
+- file: "flowchart.tjs"
+  ja: "※現在進行中のシナリオへはジャンプできません"
+  zh: "※无法跳转到当前正在进行的剧情。"
+
+- file: "flowchart.tjs"
+  ja: "※このシナリオを通過してクリアしていないためジャンプできません"
+  zh: "※尚未走过这段剧情并通关，无法跳转。"
+
+- file: "flowchart.tjs"
+  ja: "※ここにジャンプすると未解放のアイテムが全て失われます"
+  zh: "※跳转到这里将失去所有尚未解锁的物品。"
+
+- file: "flowchart.tjs"
+  ja: "※ここにジャンプすると未解放のアイテムはその時点のものに戻されます"
+  zh: "※跳转后，尚未解锁的物品会恢复到当时的持有状态。"
+
+- file: "flowchart.tjs"
+  ja: "《「${.name}」を入手しました。》"
+  zh: "《获得了「${.name}」》"
+
+- file: "flowchart.tjs"
+  ja: "《「${.name}」が解放されました。》"
+  zh: "《已解锁「${.name}」》"
+
+- file: "flowchart.tjs"
+  ja: "《${han2zen((string)tf.flowfix_count)}個のフローが解放されました。》"
+  zh: "《已解锁${han2zen((string)tf.flowfix_count)}个剧情节点》"
+
+- file: "flowchart.tjs"
+  ja: "達成率："
+  zh: "完成度："
+
+- file: "flowchart.tjs"
+  ja: "　種別：達成率 (解放 /全体, 通過)"
+  zh: "类别　完成度（解锁 / 总数，经过）"
+
+- file: "flowchart.tjs"
+  ja: "フロー：%s%%"
+  zh: "节点　%s%%"
+
+- file: "flowchart.tjs"
+  ja: "　接続：%s%%"
+  zh: "连线　%s%%"
+
+- file: "flowchart.tjs"
+  ja: "　合計：%s%%"
+  zh: "合计　%s%%"
+
+- file: "flowchart.func"
+  ja: "スクロール(Shift+↑/ドラッグ)"
+  zh: "上移（Shift+↑ 或拖动）"
+
+- file: "flowchart.func"
+  ja: "スクロール(Shift+←/ドラッグ)"
+  zh: "左移（Shift+← 或拖动）"
+
+- file: "flowchart.func"
+  ja: "スクロール(Shift+→/ドラッグ)"
+  zh: "右移（Shift+→ 或拖动）"
+
+- file: "flowchart.func"
+  ja: "スクロール(Shift+↓/ドラッグ)"
+  zh: "下移（Shift+↓ 或拖动）"
+
+- file: "flowchart.func"
+  ja: "拡大(PageUp/ホイール上)"
+  zh: "放大（PageUp 或向上滚动滚轮）"
+
+- file: "flowchart.func"
+  ja: "縮小(PageDown/ホイール下)"
+  zh: "缩小（PageDown 或向下滚动滚轮）"
+
+- file: "flowchart.func"
+  ja: "達成率情報"
+  zh: "查看完成度"
+
+- file: "flowrate.ks"
+  ja: "達成率詳細"
+  zh: "完成度详情"
+
+- file: "custom.tjs"
+  ja: "クイックセーブ(&S)"
+  zh: "快速存档(&S)"
+
+- file: "custom.tjs"
+  ja: "クイックロード(&L)"
+  zh: "快速读档(&L)"
+
+- file: "custom.tjs"
+  ja: "ショートカット一覧(F1)"
+  zh: "快捷键一览(F1)"
+
+- file: "custom.tjs"
+  ja: "フローチャート(F12)"
+  zh: "流程图(F12)"
+
+- file: "custom.tjs"
+  ja: "タイトルへ戻ります。\nよろしいですか？"
+  zh: "确定返回标题画面吗？"
+
+- file: "custom.tjs"
+  ja: "終了します。\nよろしいですか？"
+  zh: "确定退出游戏吗？"
+
+- file: "custom.tjs"
+  ja: "初期化します。\nよろしいですか？"
+  zh: "确定恢复默认设置吗？"
+
+- file: "custom.tjs"
+  ja: "ロードします。\nよろしいですか？"
+  zh: "确定读取这个存档吗？"
+
+- file: "custom.tjs"
+  ja: "セーブします。\nよろしいですか？"
+  zh: "确定在这里存档吗？"
+
+- file: "custom.tjs"
+  ja: "上書きします。\nよろしいですか？"
+  zh: "确定覆盖原有存档吗？"
+
+- file: "custom.tjs"
+  ja: "クイックロードします。\nよろしいですか？"
+  zh: "确定读取快速存档吗？"
+
+- file: "custom.tjs"
+  ja: "前の選択肢へ戻ります。\nよろしいですか？"
+  zh: "确定返回上一个选项吗？"
+
+- file: "custom.tjs"
+  ja: "次の選択肢へ進みます。\nよろしいですか？"
+  zh: "确定前往下一个选项吗？"
+
+- file: "custom.tjs"
+  ja: "ジャンプします。\nよろしいですか？"
+  zh: "确定跳转到这里吗？"
+
+- file: "custom.tjs"
+  ja: "ここにジャンプすると\n失われるアイテムがあります。\nよろしいですか？"
+  zh: "跳转到这里会失去部分物品。\n确定要继续吗？"
+
+- file: "custom.tjs"
+  ja: "クイックセーブしました。"
+  zh: "已快速存档。"
+
+- file: "saveload.func"
+  ja: "上書禁止チェック\nキーでの操作は\"P\""
+  zh: "锁定存档，防止覆盖\n快捷键为 P"
+
+- file: "system.tjs"
+  ja: "クイックロードしました"
+  zh: "已读取快速存档。"
+
+- file: "Override.tjs"
+  ja: "ファイル(&F)"
+  zh: "文件(&F)"
+
+- file: "Override.tjs"
+  ja: "セーブ(&S)"
+  zh: "存档(&S)"
+
+- file: "Override.tjs"
+  ja: "ロード(&L)"
+  zh: "读档(&L)"
+
+- file: "Override.tjs"
+  ja: "クイックセーブ"
+  zh: "快速存档"
+
+- file: "Override.tjs"
+  ja: "クイックロード"
+  zh: "快速读档"
+
+- file: "Override.tjs"
+  ja: "タイトルへ戻る(&T)"
+  zh: "返回标题画面(&T)"
+
+- file: "Override.tjs"
+  ja: "画面表示"
+  zh: "显示画面"
+
+- file: "Override.tjs"
+  ja: "終了(&X)"
+  zh: "退出(&X)"
+
+- file: "Override.tjs"
+  ja: "画面(&S)"
+  zh: "画面(&S)"
+
+- file: "Override.tjs"
+  ja: "ウィンドウ表示(&W)"
+  zh: "窗口模式(&W)"
+
+- file: "Override.tjs"
+  ja: "フルスクリーン(&F)"
+  zh: "全屏模式(&F)"
+
+- file: "Override.tjs"
+  ja: "窓表示⇔全画面 切り替え"
+  zh: "切换窗口和全屏"
+
+- file: "Override.tjs"
+  ja: "ウィンドウ表示時サイズ(&S)"
+  zh: "窗口大小(&S)"
+
+- file: "Override.tjs"
+  ja: "標準(&D)"
+  zh: "默认(&D)"
+
+- file: "Override.tjs"
+  ja: "画面効果(&E)"
+  zh: "画面效果(&E)"
+
+- file: "Override.tjs"
+  ja: "進行制御(&M)"
+  zh: "游戏操作(&M)"
+
+- file: "Override.tjs"
+  ja: "バックログ(&L)"
+  zh: "历史记录(&L)"
+
+- file: "Override.tjs"
+  ja: "オート(&A)"
+  zh: "自动播放(&A)"
+
+- file: "Override.tjs"
+  ja: "スキップ(&S)"
+  zh: "快进(&S)"
+
+- file: "Override.tjs"
+  ja: "次の選択肢へ進む(&N)"
+  zh: "前往下一个选项(&N)"
+
+- file: "Override.tjs"
+  ja: "前の選択肢に戻る(&B)"
+  zh: "返回上一个选项(&B)"
+
+- file: "Override.tjs"
+  ja: "オプション(&O)"
+  zh: "设置(&O)"
+
+- file: "Override.tjs"
+  ja: "文字表示(&C)"
+  zh: "文字显示(&C)"
+
+- file: "Override.tjs"
+  ja: "表示速度(&C)"
+  zh: "文字速度(&C)"
+
+- file: "Override.tjs"
+  ja: "遅い(&S)"
+  zh: "慢(&S)"
+
+- file: "Override.tjs"
+  ja: "普通(&N)"
+  zh: "普通(&N)"
+
+- file: "Override.tjs"
+  ja: "速い(&F)"
+  zh: "快(&F)"
+
+- file: "Override.tjs"
+  ja: "ページ末まで一気に(&P)"
+  zh: "直接显示到页末(&P)"
+
+- file: "Override.tjs"
+  ja: "オート待ち時間(&D)"
+  zh: "自动播放间隔(&D)"
+
+- file: "Override.tjs"
+  ja: "短い(&1)"
+  zh: "短(&1)"
+
+- file: "Override.tjs"
+  ja: "やや短い(&2)"
+  zh: "较短(&2)"
+
+- file: "Override.tjs"
+  ja: "普通(&3)"
+  zh: "普通(&3)"
+
+- file: "Override.tjs"
+  ja: "やや長い(&4)"
+  zh: "较长(&4)"
+
+- file: "Override.tjs"
+  ja: "長い(&5)"
+  zh: "长(&5)"
+
+- file: "Override.tjs"
+  ja: "未読台詞スキップ(&I)"
+  zh: "跳过未读文本(&I)"
+
+- file: "Override.tjs"
+  ja: "一度読んだところは(&I)"
+  zh: "已读文本(&I)"
+
+- file: "Override.tjs"
+  ja: "ノーウェイト(&W)"
+  zh: "立即显示(&W)"
+
+- file: "Override.tjs"
+  ja: "高速(&F)"
+  zh: "高速(&F)"
+
+- file: "Override.tjs"
+  ja: "変えない(&M)"
+  zh: "保持原速(&M)"
+
+- file: "Override.tjs"
+  ja: "アンチエイリアス(&A)"
+  zh: "字体平滑(&A)"
+
+- file: "Override.tjs"
+  ja: "フォント(&D) ..."
+  zh: "选择字体(&D)…"
+
+- file: "Override.tjs"
+  ja: "ヘルプ(&H)"
+  zh: "帮助(&H)"
+
+- file: "Override.tjs"
+  ja: "&WEBサイト"
+  zh: "官方网站(&W)"
+
+- file: "Override.tjs"
+  ja: "バージョン情報(&A)"
+  zh: "关于游戏(&A)"
+
+- file: "Override.tjs"
+  ja: "目次(&I) ..."
+  zh: "帮助目录(&I)…"
+
+- file: "标签"
+  ja: "アイテム一覧"
+  zh: "物品一览"
+
+- file: "标签"
+  ja: "フローチャートが更新されました"
+  zh: "流程图已更新"
+
+- file: "terminate.ks"
+  ja: "■機能が追加されました■"
+  zh: "■新功能已解锁■"
+
+- file: "terminate.ks"
+  ja: "フローチャート遷移時、右上にミニマップが表示されます。"
+  zh: "流程图更新时，画面右上角会显示小地图。"
+
+- file: "terminate.ks"
+  ja: "ＣＯＮＦＩＧにてＯＮ／ＯＦＦの切り替えが可能です。"
+  zh: "可在设置（CONFIG）中开启或关闭此功能。"
+
+- file: "terminate.ks"
+  ja: "フローチャート画面左下に達成率の表示が追加されました。"
+  zh: "现在可以在流程图左下角查看完成度。"
+
+- file: "terminate.ks"
+  ja: "クリックすると詳細が表示されます。"
+  zh: "点击即可查看详情。"
+
+- file: "badend.ks"
+  ja: "バッドエンド"
+  zh: "坏结局"
+
+- file: "normalend.ks"
+  ja: "ノーマルエンド"
+  zh: "普通结局"
+
+- file: "title.ks"
+  ja: "*init|タイトル"
+  zh: "*init|标题画面"
