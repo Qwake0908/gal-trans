@@ -1,12 +1,12 @@
-"""用 SA v1.0 补丁和本目录的 UTF-8 译稿重建中文补丁。只需 Python 3.10+。"""
+"""用 SA v1.1 完整补丁和本目录的 UTF-8 译稿重建中文补丁。只需 Python 3.10+。"""
 from pathlib import Path
 
 from zipfile import ZipFile, ZIP_DEFLATED
 import hashlib, re, json, sys
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = 'fault-sa-cn-v1.0.zip'
-CHECKSUM = '54dd4a8caabfb8c69ecde1f9c405900277a4af6a828e4b489795752a8fec4c11'
+BASE = 'fault-sa-cn-v1.1.zip'
+CHECKSUM = 'd3071fa36747cb609ec1d96a77983d5e2d1b58fdd4312577a4264c6ec5f6795d'
 END = b'<TitleReturn>\r\n'
 TOP = re.compile(rb'(?m)^\[([A-Z0-9_]+_TOP|GSIDE\d+)\]',re.I)
 NL = b'\r\n'
@@ -147,7 +147,8 @@ def main():
     base = Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/BASE
     check(hashlib.sha256(base.read_bytes()).hexdigest()==CHECKSUM,'请使用 Release 原始底包 '+BASE)
     with ZipFile(base) as z:
-        files = {n:z.read(n) for n in z.namelist()}
+        entries = z.infolist()
+        files = {entry.filename:z.read(entry) for entry in entries}
     for game,tag in [('A','Ａ'),('S','Ｓ')]:
         name = f'フォルト!!{tag}/msg.arc'
         files[name] = rewrite(game,files[name],ROOT/game/'剧情')
@@ -155,8 +156,9 @@ def main():
     check(out.resolve()!=base.resolve(),'输出不能覆盖底包')
     out.parent.mkdir(exist_ok=True)
     with ZipFile(out,'w',ZIP_DEFLATED,compresslevel=6) as z:
-        for name,b in files.items():
-            z.writestr(name,b)
+        # 保留发布包的文件顺序和时间戳，便于复核未改稿的重打结果。
+        for entry in entries:
+            z.writestr(entry, files[entry.filename], compress_type=ZIP_DEFLATED, compresslevel=6)
     with ZipFile(out) as z:
         check(z.testzip() is None and all(z.read(k)==v for k,v in files.items()),'ZIP 校验失败')
     print(out)

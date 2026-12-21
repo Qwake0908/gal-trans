@@ -7,5 +7,5 @@
 | 协奏曲笔记（コンチェルトノート） | [v1052](https://vndb.org/v1052) | [日中对照](concerto-note/) | [下载](https://github.com/Qwake0908/gal-trans/releases/tag/concerto-note-v1.0) |
 | CHANGE! | [v14934](https://vndb.org/v14934) | [中文稿](change/) | [下载](https://github.com/Qwake0908/gal-trans/releases/tag/change-v1.1) |
 | 黄昏的前方 ～面向明天～（黄昏の先にのぼる明日 -あっぷりけFanDisc-） | [v7659](https://vndb.org/v7659) | [日中对照](applique-fd/) | [下载](https://github.com/Qwake0908/gal-trans/releases/tag/applique-fd-v2.0) |
-| 一发失误!! SA（フォルト!! SA） | [A](https://vndb.org/v1648) · [S](https://vndb.org/v10392) | [日中对照](fault-sa/) | [下载](https://github.com/Qwake0908/gal-trans/releases/tag/fault-sa-v1.0) |
+| 一发失误!! SA（フォルト!! SA） | [A](https://vndb.org/v1648) · [S](https://vndb.org/v10392) | [日中对照](fault-sa/) | [下载](https://github.com/Qwake0908/gal-trans/releases/tag/fault-sa-v1.1) |
 | 空之色，水之色（そらのいろ、みずのいろ） | [v943](https://vndb.org/v943) | [日中对照](soramizu/) | [下载](https://github.com/Qwake0908/gal-trans/releases/tag/soramizu-v1.0) |
