@@ -99,7 +99,7 @@
     "剧情/03_片段/frg_other_rain.yaml": "3992c985c3df2b0772385bcb64199abd198d498a32feeb59ff2a8f49e214b72b",
     "剧情/03_片段/frg_yuki_parttime.yaml": "af0aa058cf241c43ec2f4f915e3e19a99c9b57ae77c221ab097523abcc542c83",
     "界面/姓名牌.yaml": "4d2fa49cce38a74776ca80d6c6d64b70baec34aaf8f764851735697cc4a9aca2",
-    "界面/界面文本.yaml": "dd77149912b13648adc9b3559fd17b0447ebf4fa2e4a47f9a340fb5ec9fb4cbe"
+    "界面/界面文本.yaml": "9a0526b5632631d4a12a36ce95d09e36abf7e4d528b6be1e12fbd1efcf43ed37"
   },
   "ui": {
     "U001": [["Menus.tjs",8,51,57,0]],
@@ -206,7 +206,7 @@
     "U102": [["function_define.tjs",405,32,46,0],["function_define.tjs",406,32,48,1]],
     "U103": [["about.ks",1,13,17,0]],
     "U104": [["about.ks",13,117,135,0]],
-    "U105": [["about.ks",15,0,9,0]],
+    "U105": [["about.ks",21,0,9,0]],
     "U106": [["config.ks",806,15,23,0],["config.ks",806,27,34,1]],
     "U107": [["config.ks",813,15,22,0],["config.ks",813,26,33,1]],
     "U108": [["function_define.tjs",65,30,37,0],["function_define.tjs",65,41,47,1]],
@@ -356,6 +356,7 @@
     "U252": [["function_define.tjs",407,30,34,0]],
     "U253": [["function_define.tjs",385,28,31,0]],
     "U254": [["function_define.tjs",386,28,31,0]],
-    "U255": [["function_define.tjs",397,38,40,0]]
+    "U255": [["function_define.tjs",397,38,40,0]],
+    "U256": [["about.ks",17,0,7,0]]
   }
 }

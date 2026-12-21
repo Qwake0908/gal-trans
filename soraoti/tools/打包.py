@@ -1,4 +1,4 @@
-"""《坠入仰望的天空》v1.0 校润稿回填。Python 3.10+，只用标准库。"""
+"""《坠入仰望的天空》v2.0 日版直装中文补丁回填。Python 3.10+，只用标准库。"""
 import argparse
 import hashlib
 import io
@@ -12,10 +12,10 @@ import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
-BASE = "soraoti-cn-v1.0.zip"
-PATCH = "patch3.xp3"
-SHA = "4e7c42fed5a3ce67c5fc20fe0e459a75020be0a81b3069d8f5627d78cf23f20b"
-INDEX_SHA = "d66773414c831257bd91daff92383504876b51e39f4cf954b78bcb5e53e41049"
+BASE = "soraoti-cn-v2.0.zip"
+PATCH = "patch2.xp3"
+SHA = "2d0d6d77740609f77e0aa0aae0a622c969f97d138b0ef70fa5fecebc5a9874b2"
+INDEX_SHA = "07f118599627d8fd4c5e0342a8546a3eeee7941a8a5021ece3fa52cd16d70329"
 MAGIC = b"XP3\r\n \n\x1a\x8bg\x01"
 INLINE = re.compile(r"\[[^\[\]\n]+\]|\n")
 
@@ -33,13 +33,13 @@ def template(path):
     if path.suffix.lower() == ".zip":
         with zipfile.ZipFile(path) as archive:
             matches = [i for i in archive.infolist() if i.filename == PATCH]
-            check(len(matches) == 1 and matches[0].file_size == 1204597,
+            check(len(matches) == 1 and matches[0].file_size == 1209948,
                   f"请选择发布页的 {BASE}，仓库源码 ZIP 不能用作模板。")
             blob = archive.read(matches[0])
     else:
-        check(path.stat().st_size == 1204597, "模板大小不符，请使用 v1.0 的 patch3.xp3。")
+        check(path.stat().st_size == 1209948, "模板大小不符，请使用 v2.0 的 patch2.xp3。")
         blob = path.read_bytes()
-    check(sha(blob) == SHA, "模板校验失败，请使用未经改动的 v1.0 补丁。")
+    check(sha(blob) == SHA, "模板校验失败，请使用未经改动的 v2.0 补丁。")
     return blob
 
 
@@ -74,7 +74,7 @@ def unpack(data):
         check(len(raw) == size and raw.startswith(b"\xff\xfe") and
               parts[b"adlr"] == struct.pack("<I", zlib.adler32(raw)), f"{name} 内容有误。")
         scripts[name] = raw[2:].decode("utf-16-le").replace("\r\n", "\n").split("\n")
-    check(len(scripts) == 117, "补丁脚本数量不符。")
+    check(len(scripts) == 120, "补丁脚本数量不符。")
     return scripts
 
 
@@ -233,7 +233,7 @@ def build(path):
     result = pack(scripts)
     check(unpack(result) == scripts, "回读 XP3 失败。")
     print(f"已核对 {total:,} 条正文与选项、{len(labels)} 种姓名牌、{len(index['ui'])} 条界面记录。")
-    print(f"相对 v1.0 改了 {changed} 条正文与选项、{windows} 处界面显示。")
+    print(f"相对 v2.0 改了 {changed} 条正文与选项、{windows} 处界面显示。")
     return result
 
 
@@ -253,13 +253,13 @@ def bundle(patch, notes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base", type=Path, nargs="?", default=ROOT / BASE,
-                        help="v1.0 发布包或原封不动的 patch3.xp3 的路径")
+                        help="v2.0 发布包或原封不动的 patch2.xp3 的路径")
     parser.add_argument("--check", action="store_true", help="试打包并回读，不写文件")
     args = parser.parse_args()
     patch = build(args.base)
     notes = (TOOLS / "使用说明.txt").read_text("utf-8-sig")
     if sha(patch) != SHA:
-        notes = "这是根据 v1.0 模板重新打包的版本。以下说明供安装时参考。\n\n" + notes
+        notes = "这是根据 v2.0 模板重新打包的版本。以下说明供安装时参考。\n\n" + notes
     archive = bundle(patch, notes.replace("\n", "\r\n").encode("utf-8-sig"))
     print(f"{PATCH}  SHA-256  {sha(patch)}")
     if args.check:
