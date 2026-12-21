@@ -1,16 +1,15 @@
 # 坠入仰望的天空（見上げた空におちていく）
 
-[下载完整日版补丁 v2.1](https://github.com/Qwake0908/gal-trans/releases/download/soraoti-v2.1/soraoti-cn-v2.1.zip) · [发布页](https://github.com/Qwake0908/gal-trans/releases/tag/soraoti-v2.1) · [人物与术语](人物与术语.md) · [剧情](剧情/) · [界面](界面/)
+[下载完整日版补丁 v2.2](https://github.com/Qwake0908/gal-trans/releases/download/soraoti-v2.2/soraoti-cn-v2.2.zip) · [发布页](https://github.com/Qwake0908/gal-trans/releases/tag/soraoti-v2.2) · [人物与术语](人物与术语.md) · [剧情](剧情/) · [界面](界面/)
 
 ## 安装
 
-1. 解压下载的压缩包，把里面的全部文件复制到日文版游戏目录。该目录中应有 `soraoti.exe` 和 `data.xp3`。
-2. 如果提示 `soraoti.exe.manifest` 已存在，先备份原文件，再选择替换。
-3. 双击 `soraoti_cn.exe` 启动。
+1. 退出游戏，将压缩包内的全部文件解压到日文版游戏目录，与 `soraoti.exe` 和 `data.xp3` 放在一起。若已有同名文件，先备份再覆盖。
+2. 双击 `soraoti_cn.exe`。顶部菜单应显示「系统、文字、读档、存档、画面、帮助」。
 
-补丁包包含 `patch2.xp3`、中文启动程序、编码设置文件和本说明。请把游戏放在日文或英文路径中，避免路径编码问题。原游戏程序 `soraoti.exe` 保持不变。
+**从 v2.1 更新**时，只需覆盖 `soraoti.exe.manifest`，重新启动即可修复菜单中的问号。存档保留在 `sora_save`。
 
-还原时退出游戏，移走本次加入的 `patch2.xp3` 和 `soraoti_cn.exe`，再恢复备份的 `soraoti.exe.manifest`。
+如果启动器提示路径无法识别，请将游戏放到纯英文路径。还原日文版时，退出游戏，移走本次添加的文件并恢复同名备份。
 
 ## 日中对照稿
 
@@ -25,10 +24,10 @@
 
 ## 修改译稿与打包
 
-使用 Python 3.10 或更高版本。把发布压缩包放在本目录，保留 `剧情`、`界面` 和 `tools`。只修改 YAML 中的 `zh` 字段，然后执行：
+使用 Python 3.10 或更高版本。把发布压缩包放在本目录，保留 `剧情`、`界面` 和 `tools`。只修改 YAML 中的 `zh` 字段，然后执行以下命令。
 
 ~~~powershell
 python -B tools/打包.py
 ~~~
 
-输出文件为 `发布/soraoti-cn-v2.1.zip`，可直接复制进日文版游戏目录。加上 `--check` 可校验并试打包，不写文件。回填工具会检查条目、脚本指令、选项和界面控件定位。
+输出文件为 `发布/soraoti-cn-v2.2.zip`，将包内文件解压到日文版游戏目录即可。加上 `--check` 可校验并试打包，不写文件。回填工具会检查条目、脚本指令、选项和界面控件定位。

@@ -1,4 +1,4 @@
-"""《坠入仰望的天空》v2.1 日版直装中文补丁回填。Python 3.10+，只用标准库。"""
+"""《坠入仰望的天空》v2.2 日版直装中文补丁回填。Python 3.10+，只用标准库。"""
 import argparse
 import hashlib
 import io
@@ -12,13 +12,13 @@ import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
-BASE = "soraoti-cn-v2.1.zip"
+BASE = "soraoti-cn-v2.2.zip"
 PATCH = "patch2.xp3"
 LAUNCHER = "soraoti_cn.exe"
 MANIFEST = "soraoti.exe.manifest"
 SHA = "2d0d6d77740609f77e0aa0aae0a622c969f97d138b0ef70fa5fecebc5a9874b2"
 LAUNCHER_SHA = "9ec64a9d8619b9044f6a36d4595ff6901045cb68e0452731257e63ce6ff47e08"
-MANIFEST_SHA = "872dca09e1d4ea4e39ecda8d92984baf2d3e55fb1f8168010c522c2cb71e6c1a"
+MANIFEST_SHA = "4517eed931ce3bc61e0cdb2bf3ba6981dfa79cf6300cdfac4eaff0f79ba8e54a"
 INDEX_SHA = "07f118599627d8fd4c5e0342a8546a3eeee7941a8a5021ece3fa52cd16d70329"
 MAGIC = b"XP3\r\n \n\x1a\x8bg\x01"
 INLINE = re.compile(r"\[[^\[\]\n]+\]|\n")
@@ -201,7 +201,7 @@ def apply_ui(scripts, records, mapping):
     for (name, line, a, b), val in sorted(edits.items(), reverse=True):
         src = scripts[name][line - 1]
         scripts[name][line - 1] = src[:a] + val + src[b:]
-    # 此路线在原补丁中沿用英文。改名时只改存档卡片显示，保留存档内的原始键。
+    # 此路线名沿用英文。改名时只改存档卡片显示，保留存档内的原始键。
     if wish != "Wish":
         lines = scripts["saveload.ks"]
         mark = "drawText(160, 45, str,"
