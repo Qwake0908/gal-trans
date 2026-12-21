@@ -1,4 +1,4 @@
-"""《坠入仰望的天空》v2.0 日版直装中文补丁回填。Python 3.10+，只用标准库。"""
+"""《坠入仰望的天空》v2.1 日版直装中文补丁回填。Python 3.10+，只用标准库。"""
 import argparse
 import hashlib
 import io
@@ -12,9 +12,13 @@ import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
-BASE = "soraoti-cn-v2.0.zip"
+BASE = "soraoti-cn-v2.1.zip"
 PATCH = "patch2.xp3"
+LAUNCHER = "soraoti_cn.exe"
+MANIFEST = "soraoti.exe.manifest"
 SHA = "2d0d6d77740609f77e0aa0aae0a622c969f97d138b0ef70fa5fecebc5a9874b2"
+LAUNCHER_SHA = "9ec64a9d8619b9044f6a36d4595ff6901045cb68e0452731257e63ce6ff47e08"
+MANIFEST_SHA = "872dca09e1d4ea4e39ecda8d92984baf2d3e55fb1f8168010c522c2cb71e6c1a"
 INDEX_SHA = "07f118599627d8fd4c5e0342a8546a3eeee7941a8a5021ece3fa52cd16d70329"
 MAGIC = b"XP3\r\n \n\x1a\x8bg\x01"
 INLINE = re.compile(r"\[[^\[\]\n]+\]|\n")
@@ -30,17 +34,17 @@ def sha(blob):
 
 
 def template(path):
-    if path.suffix.lower() == ".zip":
-        with zipfile.ZipFile(path) as archive:
-            matches = [i for i in archive.infolist() if i.filename == PATCH]
-            check(len(matches) == 1 and matches[0].file_size == 1209948,
-                  f"请选择发布页的 {BASE}，仓库源码 ZIP 不能用作模板。")
-            blob = archive.read(matches[0])
-    else:
-        check(path.stat().st_size == 1209948, "模板大小不符，请使用 v2.0 的 patch2.xp3。")
-        blob = path.read_bytes()
-    check(sha(blob) == SHA, "模板校验失败，请使用未经改动的 v2.0 补丁。")
-    return blob
+    check(path.suffix.lower() == ".zip", f"请使用完整的 {BASE} 作为模板。")
+    with zipfile.ZipFile(path) as archive:
+        names = [PATCH, LAUNCHER, MANIFEST, "使用说明.txt"]
+        check(archive.namelist() == names and archive.testzip() is None,
+              f"压缩包内容不符，请重新下载完整的 {BASE}。")
+        files = {name: archive.read(name) for name in names}
+    check(len(files[PATCH]) == 1209948 and sha(files[PATCH]) == SHA,
+          "补丁模板校验失败，请重新下载完整直装包。")
+    check(sha(files[LAUNCHER]) == LAUNCHER_SHA and sha(files[MANIFEST]) == MANIFEST_SHA,
+          "启动程序或编码设置校验失败，请重新下载完整直装包。")
+    return files
 
 
 def chunks(data):
@@ -214,7 +218,7 @@ def build(path):
     paths = {p.relative_to(ROOT).as_posix() for sub in ("剧情", "界面")
              for p in (ROOT / sub).rglob("*.yaml")}
     check(paths == set(expected), "译稿文件缺失或多出文件 " + "、".join(sorted(paths ^ set(expected))))
-    scripts = unpack(template(path))
+    scripts = unpack(template(path)[PATCH])
     names = "界面/姓名牌.yaml"
     ui = "界面/界面文本.yaml"
     labels = {}
@@ -233,38 +237,40 @@ def build(path):
     result = pack(scripts)
     check(unpack(result) == scripts, "回读 XP3 失败。")
     print(f"已核对 {total:,} 条正文与选项、{len(labels)} 种姓名牌、{len(index['ui'])} 条界面记录。")
-    print(f"相对 v2.0 改了 {changed} 条正文与选项、{windows} 处界面显示。")
+    print(f"译稿改动涉及 {changed} 条正文与选项、{windows} 处界面显示。")
     return result
 
 
-def bundle(patch, notes):
+def bundle(patch, launcher, manifest, notes):
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w") as archive:
-        for name, blob in [(PATCH, patch), ("使用说明.txt", notes)]:
-            info = zipfile.ZipInfo(name, (2026, 12, 21, 0, 0, 0))
+        files = [(PATCH, patch), (LAUNCHER, launcher), (MANIFEST, manifest), ("使用说明.txt", notes)]
+        for name, blob in files:
+            info = zipfile.ZipInfo(name, (2026, 12, 22, 0, 0, 0))
             info.create_system = 0
             info.external_attr = 0x20
             archive.writestr(info, blob, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     with zipfile.ZipFile(stream) as check_zip:
-        check(check_zip.read(PATCH) == patch and check_zip.testzip() is None, "回读 ZIP 失败。")
+        check(check_zip.namelist() == [name for name, _ in files] and check_zip.testzip() is None
+              and all(check_zip.read(name) == blob for name, blob in files), "回读 ZIP 失败。")
     return stream.getvalue()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base", type=Path, nargs="?", default=ROOT / BASE,
-                        help="v2.0 发布包或原封不动的 patch2.xp3 的路径")
+                        help="完整日版直装压缩包的路径")
     parser.add_argument("--check", action="store_true", help="试打包并回读，不写文件")
     args = parser.parse_args()
+    files = template(args.base)
     patch = build(args.base)
     notes = (TOOLS / "使用说明.txt").read_text("utf-8-sig")
-    if sha(patch) != SHA:
-        notes = "这是根据 v2.0 模板重新打包的版本。以下说明供安装时参考。\n\n" + notes
-    archive = bundle(patch, notes.replace("\n", "\r\n").encode("utf-8-sig"))
+    archive = bundle(patch, files[LAUNCHER], files[MANIFEST],
+                     notes.replace("\n", "\r\n").encode("utf-8-sig"))
     print(f"{PATCH}  SHA-256  {sha(patch)}")
     if args.check:
         return
-    target = ROOT / "发布" / "soraoti-cn.zip"
+    target = ROOT / "发布" / BASE
     check(target.resolve() != args.base.resolve(), "输入和输出路径不能相同。")
     target.parent.mkdir(exist_ok=True)
     temp = target.with_suffix(".zip.tmp")

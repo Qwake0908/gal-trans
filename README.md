@@ -9,4 +9,4 @@
 | 黄昏的前方 ～面向明天～（黄昏の先にのぼる明日 -あっぷりけFanDisc-） | [v7659](https://vndb.org/v7659) | [日中对照](applique-fd/) | [下载](https://github.com/Qwake0908/gal-trans/releases/tag/applique-fd-v2.0) |
 | 一发失误!! SA（フォルト!! SA） | [A](https://vndb.org/v1648) · [S](https://vndb.org/v10392) | [日中对照](fault-sa/) | [下载](https://github.com/Qwake0908/gal-trans/releases/tag/fault-sa-v1.1) |
 | 空之色，水之色（そらのいろ、みずのいろ） | [v943](https://vndb.org/v943) | [日中对照](soramizu/) | [下载](https://github.com/Qwake0908/gal-trans/releases/tag/soramizu-v1.0) |
-| 坠入仰望的天空（見上げた空におちていく） | [v394](https://vndb.org/v394) | [日中对照](soraoti/) | [日版直装补丁](https://github.com/Qwake0908/gal-trans/releases/tag/soraoti-v2.0) |
+| 坠入仰望的天空（見上げた空におちていく） | [v394](https://vndb.org/v394) | [日中对照](soraoti/) | [日版直装补丁 v2.1](https://github.com/Qwake0908/gal-trans/releases/tag/soraoti-v2.1) |
