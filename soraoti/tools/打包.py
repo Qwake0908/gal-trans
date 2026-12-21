@@ -1,4 +1,4 @@
-"""《坠入仰望的天空》v2.2 日版直装中文补丁回填。Python 3.10+，只用标准库。"""
+"""从《坠入仰望的天空》的 YAML 译稿生成简体中文补丁。Python 3.10+，仅用标准库。"""
 import argparse
 import hashlib
 import io
@@ -12,13 +12,13 @@ import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
-BASE = "soraoti-cn-v2.2.zip"
+MATERIALS = ROOT / "材料"
+OUTPUT = ROOT / "发布" / "soraoti-chs.zip"
+GAME = "soraoti_chs.exe"
+TEMPLATE = "脚本模板.xp3"
 PATCH = "patch2.xp3"
-LAUNCHER = "soraoti_cn.exe"
-MANIFEST = "soraoti.exe.manifest"
-SHA = "2d0d6d77740609f77e0aa0aae0a622c969f97d138b0ef70fa5fecebc5a9874b2"
-LAUNCHER_SHA = "9ec64a9d8619b9044f6a36d4595ff6901045cb68e0452731257e63ce6ff47e08"
-MANIFEST_SHA = "4517eed931ce3bc61e0cdb2bf3ba6981dfa79cf6300cdfac4eaff0f79ba8e54a"
+GAME_SHA = "a55b427bb16ed26eb5bba6d7a4d0774a578fbb66bdc70decc2041b3a009b581d"
+TEMPLATE_SHA = "3c95198101dc635cd269e2c49f5a98718a2aeb9675641a18f8b6764c8f19cdf6"
 INDEX_SHA = "07f118599627d8fd4c5e0342a8546a3eeee7941a8a5021ece3fa52cd16d70329"
 MAGIC = b"XP3\r\n \n\x1a\x8bg\x01"
 INLINE = re.compile(r"\[[^\[\]\n]+\]|\n")
@@ -33,18 +33,12 @@ def sha(blob):
     return hashlib.sha256(blob).hexdigest()
 
 
-def template(path):
-    check(path.suffix.lower() == ".zip", f"请使用完整的 {BASE} 作为模板。")
-    with zipfile.ZipFile(path) as archive:
-        names = [PATCH, LAUNCHER, MANIFEST, "使用说明.txt"]
-        check(archive.namelist() == names and archive.testzip() is None,
-              f"压缩包内容不符，请重新下载完整的 {BASE}。")
-        files = {name: archive.read(name) for name in names}
-    check(len(files[PATCH]) == 1209948 and sha(files[PATCH]) == SHA,
-          "补丁模板校验失败，请重新下载完整直装包。")
-    check(sha(files[LAUNCHER]) == LAUNCHER_SHA and sha(files[MANIFEST]) == MANIFEST_SHA,
-          "启动程序或编码设置校验失败，请重新下载完整直装包。")
-    return files
+def material(name, expected):
+    path = MATERIALS / name
+    check(path.is_file(), f"缺少材料/{name}，请从仓库补全该文件。")
+    data = path.read_bytes()
+    check(sha(data) == expected, f"材料/{name} 校验失败，请从仓库恢复该文件。")
+    return data
 
 
 def chunks(data):
@@ -58,7 +52,7 @@ def chunks(data):
 
 
 def unpack(data):
-    """仅读取本补丁的单段压缩脚本，在内存中处理。"""
+    """读取脚本模板或生成的 XP3，检查每个脚本的索引和内容。"""
     offset, = struct.unpack_from("<Q", data, 11)
     mode, stored, size = struct.unpack_from("<BQQ", data, offset)
     check(data[:11] == MAGIC and mode == 1 and offset + 17 + stored == len(data), "XP3 头有误。")
@@ -136,7 +130,6 @@ def safe_label(value, code):
 
 
 def apply_story(lines, rows, labels):
-    changes = 0
     for item in rows:
         code, new = item["id"], item["zh"]
         loc = [int(n) for n in item["line"].split("-")]
@@ -147,7 +140,6 @@ def apply_story(lines, rows, labels):
             m = re.search(r' txt="([^"]*)"', line)
             check(line.startswith("@exlink ") and m, f"{code} 选项定位失败。")
             lines[start] = line[:m.start(1)] + new + line[m.end(1):]
-            changes += (new != m[1])
             continue
         if "speaker" in item:
             name = item["speaker"]
@@ -166,8 +158,6 @@ def apply_story(lines, rows, labels):
         check(text.strip() and not re.search(r"[\[\]]", text) and not re.search(r"^\s*[@*;]", new, re.M),
               f"{code} 请保留正文，避免嵌入脚本指令。")
         lines[start:end] = (new + original[len(old):]).split("\n")
-        changes += (old != new)
-    return changes
 
 
 def apply_ui(scripts, records, mapping):
@@ -207,10 +197,9 @@ def apply_ui(scripts, records, mapping):
         mark = "drawText(160, 45, str,"
         check(lines[198].count(mark) == 1, "找不到 Wish 的显示位置。")
         lines[198] = lines[198].replace(mark, f'if(str == "Wish") str = "{wish}"; ' + mark)
-    return len(edits) + (wish != "Wish")
 
 
-def build(path):
+def build():
     data = (TOOLS / "索引.json").read_text("utf-8-sig")
     check(sha(data.encode()) == INDEX_SHA, "定位索引有变动，请恢复 tools/索引.json。")
     index = json.loads(data)
@@ -218,65 +207,57 @@ def build(path):
     paths = {p.relative_to(ROOT).as_posix() for sub in ("剧情", "界面")
              for p in (ROOT / sub).rglob("*.yaml")}
     check(paths == set(expected), "译稿文件缺失或多出文件 " + "、".join(sorted(paths ^ set(expected))))
-    scripts = unpack(template(path)[PATCH])
+    scripts = unpack(material(TEMPLATE, TEMPLATE_SHA))
     names = "界面/姓名牌.yaml"
     ui = "界面/界面文本.yaml"
     labels = {}
     for row in read_items(names, expected[names]):
         safe_label(row["zh"], row["id"])
         labels[row["ja"]] = row["zh"]
-    total = changed = 0
+    total = 0
     for rel, checksum in expected.items():
         if rel.startswith("剧情/"):
             rows = read_items(rel, checksum)
             name = Path(rel).stem + ".ks"
-            changed += apply_story(scripts[name], rows, labels)
+            apply_story(scripts[name], rows, labels)
             total += len(rows)
-    windows = apply_ui(scripts, read_items(ui, expected[ui]), index["ui"])
+    apply_ui(scripts, read_items(ui, expected[ui]), index["ui"])
     check(total == 28146 and len(labels) == 39, "译稿条数不符。")
     result = pack(scripts)
     check(unpack(result) == scripts, "回读 XP3 失败。")
-    print(f"已核对 {total:,} 条正文与选项、{len(labels)} 种姓名牌、{len(index['ui'])} 条界面记录。")
-    print(f"译稿改动涉及 {changed} 条正文与选项、{windows} 处界面显示。")
+    print(f"已回填 {total:,} 条正文与选项、{len(labels)} 种姓名牌、{len(index['ui'])} 条界面记录。")
     return result
 
 
-def bundle(patch, launcher, manifest, notes):
+def bundle(game, patch):
+    files = [(GAME, game), (PATCH, patch)]
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w") as archive:
-        files = [(PATCH, patch), (LAUNCHER, launcher), (MANIFEST, manifest), ("使用说明.txt", notes)]
         for name, blob in files:
-            info = zipfile.ZipInfo(name, (2026, 12, 22, 0, 0, 0))
+            # 固定文件时间，同一环境和译稿下重复打包得到相同的 ZIP。
+            info = zipfile.ZipInfo(name, (2026, 12, 22, 0, 55, 46))
             info.create_system = 0
-            info.external_attr = 0x20
             archive.writestr(info, blob, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
-    with zipfile.ZipFile(stream) as check_zip:
-        check(check_zip.namelist() == [name for name, _ in files] and check_zip.testzip() is None
-              and all(check_zip.read(name) == blob for name, blob in files), "回读 ZIP 失败。")
+    with zipfile.ZipFile(stream) as archive:
+        check(archive.namelist() == [GAME, PATCH] and
+              all(archive.read(name) == blob for name, blob in files), "回读 ZIP 失败。")
     return stream.getvalue()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("base", type=Path, nargs="?", default=ROOT / BASE,
-                        help="完整日版直装压缩包的路径")
     parser.add_argument("--check", action="store_true", help="试打包并回读，不写文件")
     args = parser.parse_args()
-    files = template(args.base)
-    patch = build(args.base)
-    notes = (TOOLS / "使用说明.txt").read_text("utf-8-sig")
-    archive = bundle(patch, files[LAUNCHER], files[MANIFEST],
-                     notes.replace("\n", "\r\n").encode("utf-8-sig"))
-    print(f"{PATCH}  SHA-256  {sha(patch)}")
+    game = material(GAME, GAME_SHA)
+    archive = bundle(game, build())
     if args.check:
+        print("打包检查通过。")
         return
-    target = ROOT / "发布" / BASE
-    check(target.resolve() != args.base.resolve(), "输入和输出路径不能相同。")
-    target.parent.mkdir(exist_ok=True)
-    temp = target.with_suffix(".zip.tmp")
+    OUTPUT.parent.mkdir(exist_ok=True)
+    temp = OUTPUT.with_suffix(".zip.tmp")
     temp.write_bytes(archive)
-    temp.replace(target)
-    print(f"已生成 {target}")
+    temp.replace(OUTPUT)
+    print(f"已生成 {OUTPUT}")
 
 
 if __name__ == "__main__":
