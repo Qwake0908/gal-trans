@@ -1,0 +1,8 @@
+- id: "s_yuhi:0000"
+  script_line: 15
+  type: "dialogue"
+  speaker_id: 64
+  speaker_ja: "ゆうひ"
+  speaker: "ゆうひ"
+  voice: ["syui0035.ogg"]
+  zh: "正在播放语音<r>※若听不到声音，请在设置中确认<r>　角色语音是否已静音。"

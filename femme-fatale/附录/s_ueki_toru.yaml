@@ -1,0 +1,8 @@
+- id: "s_ueki_toru:0000"
+  script_line: 15
+  type: "dialogue"
+  speaker_id: 65
+  speaker_ja: "植木亨"
+  speaker: "植木亨"
+  voice: ["roku0152.ogg"]
+  zh: "正在播放语音<r>※若听不到声音，请在设置中确认<r>　角色语音是否已静音。"
