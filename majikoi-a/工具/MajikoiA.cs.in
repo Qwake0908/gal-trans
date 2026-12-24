@@ -1,0 +1,108 @@
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Reflection;
+using System.Threading;
+using System.Windows.Forms;
+
+[assembly: AssemblyTitle("认真和我谈恋爱！A-@VOL@")]
+[assembly: AssemblyDescription("A-@VOL@ 简体中文启动器")]
+[assembly: AssemblyVersion("1.0.0.0")]
+
+internal static class StartVolume
+{
+    const int Volume = @VOL@;
+    // 区域兼容组件可能自动重启游戏。只跟踪所选目录下的本卷。
+    static Process Locate(string path)
+    {
+        Process result = null;
+        foreach (var proc in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(path)))
+        {
+            try
+            {
+                if (result == null && !proc.HasExited &&
+                    String.Equals(proc.MainModule.FileName, path, StringComparison.OrdinalIgnoreCase))
+                    result = proc;
+            }
+            catch (InvalidOperationException) {}
+            catch (System.ComponentModel.Win32Exception) {}
+            if (result != proc) proc.Dispose();
+        }
+        return result;
+    }
+
+    static void Launch(string file)
+    {
+        using (var other = Locate(file))
+            if (other != null) return;
+        using (var self = Process.GetCurrentProcess())
+        {
+            IntPtr original = self.ProcessorAffinity;
+            long bits = original.ToInt64();
+            IntPtr single = new IntPtr(bits & -bits);
+            var info = new ProcessStartInfo(file);
+            info.WorkingDirectory = Path.GetDirectoryName(file);
+            info.UseShellExecute = false;
+            Process first;
+            try
+            {
+                self.ProcessorAffinity = single;
+                first = Process.Start(info);
+            }
+            finally
+            {
+                self.ProcessorAffinity = original;
+            }
+            using (first)
+            {
+                var watch = Stopwatch.StartNew();
+                while (watch.ElapsedMilliseconds < 18000)
+                {
+                    using (var game = Locate(file))
+                    {
+                        if (game != null)
+                        {
+                            if (game.WaitForExit(4800)) continue;
+                            if (original != single && game.ProcessorAffinity == single)
+                                game.ProcessorAffinity = original;
+                            return;
+                        }
+                    }
+                    Thread.Sleep(100);
+                }
+                throw new IOException("游戏进程在启动阶段退出了。请确认游戏文件完整，并检查是否已有同一卷正在运行。");
+            }
+        }
+    }
+
+    [STAThread]
+    static int Main()
+    {
+        try
+        {
+            int volume = Volume;
+            string name = "まじこいＡ－" + (char)('０' + volume) + ".exe";
+            string folder = AppDomain.CurrentDomain.BaseDirectory;
+            string file = Path.Combine(folder, name);
+            foreach (string item in new[] {name, Path.ChangeExtension(name, ".pac"),
+                "Script"+volume+".pac", "Voice"+volume+".pac", "System.pac",
+                "Update"+volume+".pac", "Update.pac", "winmm.dll", "winmm.ini", "uif_config.json",
+                "LocaleEmulatorPlus_x86.dll", "LoaderDll_x86.dll"})
+                if (!File.Exists(Path.Combine(folder, item)))
+                    throw new FileNotFoundException("找不到 " + item + "。请把补丁中的所有文件一起解压到 A 版合集的游戏目录内。");
+            using (var gate = new Mutex(false, @"Local\MajikoiA_Start_" + volume))
+            {
+                try { if (!gate.WaitOne(0)) return 0; }
+                catch (AbandonedMutexException) {}
+                try { Launch(file); }
+                finally { gate.ReleaseMutex(); }
+            }
+            return 0;
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "认真和我谈恋爱！A-@VOL@", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return 1;
+        }
+    }
+}

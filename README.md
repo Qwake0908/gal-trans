@@ -12,3 +12,4 @@
 | 坠入仰望的天空（見上げた空におちていく） | [v394](https://vndb.org/v394) | [日中对照](soraoti/) | [下载](https://github.com/Qwake0908/gal-trans/releases/tag/soraoti-v1.0) |
 | 悠刻的命运少女（悠刻のファムファタル） | [v50072](https://vndb.org/v50072) | [中文校润稿，部分日中对照](femme-fatale/) | [下载](https://github.com/Qwake0908/gal-trans/releases/tag/femme-fatale-v1.0) |
 | 认真和我谈恋爱！S（真剣で私に恋しなさい！Ｓ） | [v6245](https://vndb.org/v6245) | [日中对照](majikoi-s/) | [下载](https://github.com/Qwake0908/gal-trans/releases/tag/majikoi-s-v1.0) |
+| 认真和我谈恋爱！A（真剣で私に恋しなさい！Ａ） | [A-1](https://vndb.org/v20598) · [A-2](https://vndb.org/v20599) · [A-3](https://vndb.org/v20600) · [A-4](https://vndb.org/v20601) · [A-5](https://vndb.org/v20602) | [日中对照](majikoi-a/) | [下载](https://github.com/Qwake0908/gal-trans/releases/tag/majikoi-a-v1.0) |
